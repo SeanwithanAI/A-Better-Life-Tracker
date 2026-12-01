@@ -144,19 +144,6 @@
   .optlist{display:flex;flex-direction:column;gap:8px}
   .optbtn{flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;white-space:normal}
   .optbtn small{font-weight:400;color:var(--ink-soft);font-size:13px}
-  .exedit{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
-  .exedit .f{margin:0}
-  .phead .pill:not(.good):not(.warn),.prow .pill:not(.good):not(.warn){background:var(--line-soft);color:var(--ink-soft)}
-  .phead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .plist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .prow{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px}
-  .prow .small{font-size:13px;line-height:1.4}
-  .nexttip{color:var(--accent);font-weight:600}
-  .lgex{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:8px 0;background:var(--surface-2)}
-  .lgrow{display:grid;grid-template-columns:minmax(92px,1.4fr) repeat(auto-fit,minmax(52px,1fr));gap:6px;margin-top:6px}
-  .lgrow .f{margin:0;font-size:12px}
-  .lgrow input{padding:7px 6px;text-align:center}
-  .histrow{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
   .chorerow .tt{font-size:14px}
   .chorerow .pill:not(.good):not(.warn){background:var(--line-soft);color:var(--ink-soft)}
   .chore{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);margin:6px 0}
@@ -173,11 +160,6 @@
   td.w{width:96px}
   .scroll{overflow-x:auto}
   .wohead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .wsched{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0 4px}
-  .wsched .ws{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px}
-  .wsched .ws b{font-size:15px}
-  .wsched .ws.td{border-color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
-  .wsched .ws.ok b::after{content:" ✓";color:var(--good)}
   /* month */
   .mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
   .mhead b{font-size:17px}
@@ -295,8 +277,7 @@
   .blk input[type=checkbox]:checked,.chore input[type=checkbox]:checked{background:var(--c,var(--accent)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat;border-color:var(--c,var(--accent))}
   .chore{border:0;border-radius:var(--r-row)}
   /* tiles, rows and controls */
-  .tile,.prow,.lgex,.exedit,.wsched .ws{border:0;border-radius:var(--r-row);background:var(--surface-2)}
-  .wsched .ws.td{box-shadow:inset 0 0 0 2px var(--shu)}
+  .tile{border:0;border-radius:var(--r-row);background:var(--surface-2)}
   .tile .big{font-size:26px;letter-spacing:-.02em}
   .track{height:8px}
   .days button,.checks label{border:0;border-radius:var(--r-ctl);background:var(--surface-2)}
@@ -328,7 +309,7 @@
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Life Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Weekly Schedule &amp; Balance · Version 2026-11-30 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Weekly Schedule &amp; Balance · Version 2026-12-01 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Life-Tracker/">seanwithanai.github.io/A-Better-Life-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -340,7 +321,7 @@
   <header>
     <div class="brand"><svg class="logo" role="img" aria-label="A Better Life Tracker logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FA38F"/><stop offset="1" stop-color="#1D6159"/></linearGradient><linearGradient id="hgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#hbg)"/><rect width="64" height="64" rx="15" fill="url(#hgl)"/><rect x="11" y="14" width="38" height="38" rx="6" fill="#fff"/><path d="M11 20a6 6 0 0 1 6-6h26a6 6 0 0 1 6 6v3H11z" fill="#E0823A"/><rect x="19" y="10" width="4" height="8" rx="2" fill="#fff"/><rect x="37" y="10" width="4" height="8" rx="2" fill="#fff"/><rect x="16" y="28" width="16" height="4.5" rx="2.25" fill="#C8442B"/><rect x="16" y="36" width="24" height="4.5" rx="2.25" fill="#2F7D4F"/><rect x="16" y="44" width="12" height="4.5" rx="2.25" fill="#7A4FC4"/><circle cx="50" cy="48" r="9" fill="#fff"/><circle cx="50" cy="48" r="6.6" fill="#1D6159"/><path d="M50 44.2V48l2.6 1.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="bname">A Better Life Tracker<small>Weekly Schedule &amp; Balance</small><small class="by">by SeanwithanAI</small></span>
-      <span class="ver" id="appVer">2026-11-30</span></div>
+      <span class="ver" id="appVer">2026-12-01</span></div>
     <div class="headright">
       <span class="syncwrap"><span class="sync" id="sync" role="status">Loading…</span>
       <button type="button" class="nudge" id="nudge" hidden></button></span>
@@ -361,14 +342,12 @@
     <button role="tab" data-v="week" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2"/></svg><span>Week</span></button>
     <button role="tab" data-v="month" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17h.01M12 17h.01"/></svg><span>Month</span></button>
     <button role="tab" data-v="balance" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>Balance</span></button>
-    <button role="tab" data-v="workouts" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10.5v3M20.5 10.5v3M6.5 12h11"/></svg><span>Workouts</span></button>
     <button role="tab" data-v="settings" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/></svg><span>Settings</span></button>
   </nav>
   <section class="view stack" id="v-today"></section>
   <section class="view stack" id="v-week" hidden></section>
   <section class="view stack" id="v-month" hidden></section>
   <section class="view stack" id="v-balance" hidden></section>
-  <section class="view stack" id="v-workouts" hidden></section>
   <section class="view stack" id="v-settings" hidden></section>
 </div>
 <div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
@@ -439,7 +418,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Life Tracker', APP_VERSION = '2026-11-30', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Life Tracker', APP_VERSION = '2026-12-01', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Life-Tracker
 const KEY = 'lifetracker-v1', THEME_KEY = 'lifetracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -517,18 +496,7 @@ const SAMPLE = [].concat(
   [6, '21:15', '22:00', 'Wind down', 'routine', '']]);
 const sampleBlocks = () => SAMPLE.map(([day, start, end, title, cat, note, kind]) => ({id:uid(), day, start, end, title, cat, note, kind:kind || ''}));
 function useSample(){ S.blocks = sampleBlocks(); S.cats.forEach(c => { if(SAMPLE_GOALS[c.id] && !c.target) c.target = SAMPLE_GOALS[c.id]; }); S.setup = true; }
-const EX = (name, sets, rest, note) => ({id:uid(), name, sets, rest, note, weight:''});
-const sampleWorkouts = () => ({
-  A:[EX('Goblet squat', '3 × 8–12', '90 sec', 'One dumbbell held at the chest'), EX('Dumbbell bench press', '3 × 8–12', '90 sec', 'Flat bench'),
-     EX('Cable row (low pulley)', '3 × 10–12', '90 sec', 'Seated or kneeling, squeeze the shoulder blades'), EX('Dumbbell Romanian deadlift', '3 × 8–12', '90 sec', 'Slow on the way down'),
-     EX('Pallof press (cable)', '2 × 10 per side', '60 sec', 'Core: resists twisting')],
-  B:[EX('Bulgarian split squat', '3 × 8–10 per leg', '90 sec', 'Back foot on the bench'), EX('Lat pulldown (high pulley)', '3 × 10–12', '90 sec', 'Kneeling if there’s no seat'),
-     EX('Incline dumbbell press', '3 × 8–12', '90 sec', 'Bench on incline, if it adjusts'), EX('Dumbbell hip thrust', '3 × 10–12', '90 sec', 'Upper back on the bench'),
-     EX('Cable woodchop (high to low)', '2 × 10 per side', '60 sec', 'Core: obliques')],
-  runs:'Easy runs: conversational pace, 30–40 minutes.\nIntervals (one run a week, optional): 5 min warm-up, 6 × (1 min hard / 2 min easy), 5 min cool-down.',
-  tips:'Warm up for 5 minutes before the first exercise.\nStop 1–2 reps short of failure and rest the full time between sets.\nWhen every set hits the top of the rep range, add weight next time.'
-});
-function blank(){ return {v:1, setup:false, clock24:false, changes:[], cats:CATS.map(c => ({...c})), blocks:[], done:{}, chores:[], choreDone:{}, workouts:sampleWorkouts(), wlog:[], wUnit:'lb', wGoal:'', liftAnchor:ymd(mondayOf(today())), lastBackup:null, backupSnooze:null}; }
+function blank(){ return {v:1, setup:false, clock24:false, changes:[], cats:CATS.map(c => ({...c})), blocks:[], done:{}, chores:[], choreDone:{}, workouts:{A:[], B:[]}, wlog:[], wUnit:'lb', wGoal:'', liftAnchor:ymd(mondayOf(today())), lastBackup:null, backupSnooze:null}; }
 function fix(s){
   if(!s || typeof s !== 'object') return blank();
   const b = blank();
@@ -794,7 +762,7 @@ applyTheme((() => { try{ return localStorage.getItem(THEME_KEY) || 'auto'; }catc
 document.querySelectorAll('#theme button').forEach(b => b.onclick = () => { try{ localStorage.setItem(THEME_KEY, b.dataset.t); }catch(e){} applyTheme(b.dataset.t); });
 
 /* ---- tabs ---- */
-const VIEWS = ['today', 'week', 'month', 'balance', 'workouts', 'settings'];
+const VIEWS = ['today', 'week', 'month', 'balance', 'settings'];
 let view = 'today', weekDay = dow(today()), weekOff = 0;
 function go(v){
   if(!VIEWS.includes(v)) v = 'today';
@@ -805,7 +773,7 @@ function go(v){
   render();
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => { go(b.dataset.v); window.scrollTo({top:0}); });
-function render(){ ({today:renderToday, week:renderWeek, month:renderMonth, balance:renderBalance, workouts:renderWorkouts, settings:renderSettings})[view](); }
+function render(){ ({today:renderToday, week:renderWeek, month:renderMonth, balance:renderBalance, settings:renderSettings})[view](); }
 
 /* ================================================================ chores from a calendar file (.ics) */
 const unesc = s => String(s || '').replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1').trim();
@@ -1028,21 +996,20 @@ function renderToday(){
       <div class="tiles"><div class="tile"><span class="big">${doneToday}/${bl.length}</span><span class="lbl">blocks done today</span></div>
       <div class="tile"><span class="big">${ws.fitDone}/${ws.fit}</span><span class="lbl">workouts this week</span></div>
       <div class="tile"><span class="big">${ws.allDone}/${ws.all}</span><span class="lbl">activities done this week</span></div></div></div>
-    ${todayLift(d)}${S.wlog.length ? progressCard(true) : ''}
+    ${todayLift(d)}
     <div class="card"><h2>Chores today</h2>
       ${ch.length ? `<p class="hint">They’re also in your plan above, at the time shown.</p>` + ch.map(c => choreRow(c, d)).join('') : S.chores.length ? '<p class="empty">No chores due today.</p>' : '<p class="hint">Add your chores in <button class="linkish" id="toSet">Settings</button> (type them in or import a calendar file), and the ones due each day show up here and in your plan.</p>'}</div>`;
   el.querySelectorAll('[data-done]').forEach(i => i.onchange = () => { setDone(d, i.dataset.done, i.checked); renderToday(); });
   wireChores(el, d);
-  wireProgress(el);
+  const sw = $('swapAB'); if(sw) sw.onclick = () => { S.liftFlip = !S.liftFlip; save(); renderToday(); toast('Swapped A and B'); };
   wireSkip(el);
   const ts = $('toSet'); if(ts) ts.onclick = () => go('settings');
   $('chgToday').onclick = () => editChange(null, d);
 }
 function todayLift(d){
   const lo = liftOn(d); if(!lo) return '';
-  const logged = S.wlog.find(l => l.date === ymd(d));
-  return `<div class="card"><div class="wohead"><h2>Workout ${esc(lo.w)} today</h2>${logged ? `<button class="btn sm" data-wlog="${logged.id}">Edit log</button>` : `<button class="btn sm pri" data-wlog="new" data-wd="${ymd(d)}">Log it</button>`}</div>
-    <p class="hint" style="margin:0">${logged ? 'Logged. Your progress is below and on the Workouts tab.' : 'After your lift, log the weight and reps for each exercise to see how you’re progressing.'}</p></div>`;
+  return `<div class="card"><div class="wohead"><h2>Workout ${esc(lo.w)} today</h2><button class="btn sm" id="swapAB">Swap A and B this week</button></div>
+    <p class="hint" style="margin:0">Your workout plan and lifting log are in A Better Health Tracker, next to your food and weight. Log the weights and reps there after your lift.</p></div>`;
 }
 function welcome(){
   return `<div class="card welcome"><h2>Welcome to A Better Life Tracker</h2>
@@ -1445,195 +1412,8 @@ function sleepEstimate(){
   return t / 60;
 }
 
-/* ================================================================ Workouts */
-
-/* ---- workout log: what you lifted each session, how it compares with last time, and a summary to
-   paste into an AI for advice on the next weights and reps ---- */
-// "3 × 8–12" → 3 sets of 8 to 12 reps; "2 × 10 per side" → 2 sets of 10
-function parseSets(s){ const m = String(s || '').match(/(\d+)\s*[×xX*]\s*(\d+)(?:\s*[–\-]\s*(\d+))?/); return m ? {n:+m[1], lo:+m[2], hi:+(m[3] || m[2])} : {n:3, lo:0, hi:0}; }
-const sumReps = e => (e.reps || []).reduce((t, r) => t + (r || 0), 0);
-// strength estimate from the best set (Epley); with no weight (bodyweight), the total reps
-const strength = e => e.wt > 0 ? Math.max(0, ...(e.reps || []).filter(r => r > 0).map(r => e.wt * (1 + r / 30))) : sumReps(e);
-const fmtWt = w => (Math.round(w * 10) / 10).toLocaleString(undefined, {maximumFractionDigits:1}) + ' ' + S.wUnit;
-const setText = e => (e.wt > 0 ? fmtWt(e.wt) : 'Bodyweight') + ' × ' + (e.reps || []).filter(r => r > 0).join(', ');
-const logsSorted = () => S.wlog.slice().sort((a, b) => a.date.localeCompare(b.date) || (a.t || 0) - (b.t || 0));
-const sameEx = (a, b) => (a.id && b.id && a.id === b.id) || a.name.trim().toLowerCase() === b.name.trim().toLowerCase();
-// the last time this exercise was logged before a given session
-function prevEx(e, log){ const all = logsSorted(), i = all.indexOf(log);
-  for(let k = (i < 0 ? all.length : i) - 1; k >= 0; k--){ const x = all[k].ex.find(y => sameEx(y, e) && sumReps(y) > 0); if(x) return {e:x, date:all[k].date}; } return null; }
-const planEx = e => [...S.workouts.A, ...S.workouts.B].find(x => sameEx(x, e));
-// how one exercise went compared with last time, and what to do next
-function compareEx(e, log){
-  const p = prevEx(e, log), plan = planEx(e), rng = parseSets(plan ? plan.sets : ''), done = (e.reps || []).filter(r => r > 0);
-  const topped = rng.hi > 0 && done.length >= rng.n && done.slice(0, rng.n).every(r => r >= rng.hi);
-  const out = {e, prev:p, status:'new', change:'First time logged', next:''};
-  if(p){
-    const dw = e.wt - p.e.wt, dr = sumReps(e) - sumReps(p.e), s1 = strength(e), s0 = strength(p.e), pct = s0 ? (s1 - s0) / s0 * 100 : 0;
-    const reps = n => Math.abs(n) + (Math.abs(n) === 1 ? ' rep' : ' reps');
-    if(dw > 0){ out.status = pct >= -5 ? 'up' : 'down'; out.change = '+' + fmtWt(dw) + (dr ? ', ' + (dr > 0 ? '+' : '−') + reps(dr) + ' in total' : ', same reps'); }
-    else if(dw < 0){ out.status = pct > 1 ? 'up' : 'down'; out.change = '−' + fmtWt(-dw) + (dr ? ', ' + (dr > 0 ? '+' : '−') + reps(dr) + ' in total' : ', same reps'); }
-    else { out.status = dr > 0 ? 'up' : dr < 0 ? 'down' : 'same'; out.change = dr ? (dr > 0 ? '+' : '−') + reps(dr) + ' at the same weight' : 'Same weight and reps'; }
-    if(s0 && e.wt > 0 && Math.abs(pct) >= 0.5) out.change += ' · strength ' + (pct > 0 ? '+' : '−') + Math.abs(Math.round(pct)) + '%';
-  }
-  const w = e.wt > 0 ? fmtWt(e.wt) : 'bodyweight';
-  out.next = topped ? 'Every set hit ' + rng.hi + ': go up one weight next time.'
-    : out.status === 'down' ? 'Stay at ' + w + ' and aim to match last time.'
-    : rng.hi ? 'Stay at ' + w + ' and add a rep or two, working up to ' + rng.n + ' × ' + rng.hi + '.' : 'Stay at ' + w + ' and add a rep or two.';
-  return out;
-}
-// every exercise logged in the week that holds date d: its latest session that week against the time before
-function weekProgress(d){
-  const mon = ymd(mondayOf(d)), sun = ymd(addDays(mondayOf(d), 6)), logs = logsSorted().filter(l => l.date >= mon && l.date <= sun), last = {};
-  logs.forEach(l => l.ex.forEach(e => { if(sumReps(e) > 0) last[(e.id || e.name).toLowerCase()] = {e, log:l}; }));
-  const rows = Object.values(last).map(({e, log}) => ({...compareEx(e, log), date:log.date, w:log.w}));
-  const n = k => rows.filter(r => r.status === k).length;
-  return {rows, logs, up:n('up'), same:n('same'), down:n('down'), fresh:n('new')};
-}
-const ST = {up:['Improving', 'good'], same:['Same', ''], down:['Down', 'warn'], new:['First time', '']};
-function progressCard(compact){
-  const p = weekProgress(today()), all = logsSorted();
-  const btns = `<div class="row" style="margin-top:10px"><button class="btn sm pri" data-wlog="new">Log a workout</button>${all.length ? '<button class="btn sm" data-wai>Copy for AI</button>' : ''}${compact ? '<button class="btn sm" data-gowo>See details</button>' : ''}</div>`;
-  if(!p.rows.length){
-    const lastL = all[all.length - 1];
-    return `<div class="card"><h2>Lifting progress this week</h2><p class="hint">${lastL ? 'Nothing logged this week yet. Last logged: Workout ' + esc(lastL.w) + ' on ' + esc(longD(parseYmd(lastL.date))) + '.' : 'Log the weight and reps after each lift, and this card shows whether you’re improving, holding or slipping, exercise by exercise, with what to try next time.'}</p>${btns}</div>`;
-  }
-  const head = p.down > p.up ? ['Down this week', 'warn'] : p.up > 0 && p.up >= p.down ? ['Improving this week', 'good'] : ['Holding steady this week', ''];
-  const parts = [p.up && p.up + ' improving', p.same && p.same + ' the same', p.down && p.down + ' down', p.fresh && p.fresh + ' first time'].filter(Boolean).join(' · ');
-  const tip = p.down >= 2 ? 'Several lifts went down. Check your sleep and food (a big calorie deficit makes this common), and repeat the same weights next time rather than dropping them.'
-    : p.up && !p.down ? 'Everything that moved went the right way. Keep going.' : '';
-  const rows = p.rows.map(r => `<div class="prow"><div class="row" style="justify-content:space-between;gap:6px;flex-wrap:nowrap"><b>${esc(r.e.name)}</b><span class="pill ${ST[r.status][1]}">${ST[r.status][0]}</span></div>
-    <div class="small">${esc(setText(r.e))} <span class="muted">· ${esc(short(parseYmd(r.date)))}</span></div>
-    ${r.prev ? `<div class="small muted">Last time: ${esc(setText(r.prev.e))} · ${esc(short(parseYmd(r.prev.date)))}</div>` : ''}
-    <div class="small">${esc(r.change)}</div><div class="small nexttip">${esc(r.next)}</div></div>`).join('');
-  return `<div class="card"><h2>Lifting progress this week</h2><div class="phead"><span class="pill ${head[1]}" style="font-size:13px">${head[0]}</span><span class="muted small">${parts} · ${p.logs.length} session${p.logs.length === 1 ? '' : 's'} logged</span></div>
-    ${tip ? `<p class="hint" style="margin:8px 0 0">${tip}</p>` : ''}
-    ${compact ? '' : `<div class="plist">${rows}</div>`}${btns}</div>`;
-}
-function wireProgress(el){
-  el.querySelectorAll('[data-wlog]').forEach(b => b.onclick = () => logWorkout(b.dataset.wlog === 'new' ? null : S.wlog.find(l => l.id === b.dataset.wlog), b.dataset.wd ? parseYmd(b.dataset.wd) : null));
-  el.querySelectorAll('[data-wai]').forEach(b => b.onclick = copyForAI);
-  el.querySelectorAll('[data-gowo]').forEach(b => b.onclick = () => go('workouts'));
-}
-// which workout a date's lift is (A or B), or the one after the last one logged
+// which workout a date's lift is (A or B)
 function liftOn(d){ const b = plannedOn(d).find(x => x.kind === 'lift'); return b ? {b, w:liftLetter(S.blocks.find(y => y.id === b.id) || b, d)} : null; }
-function logWorkout(log, onDate){
-  const d0 = log ? parseYmd(log.date) : (onDate || today()), lo = liftOn(d0), lastL = logsSorted().pop();
-  let w = log ? log.w : lo && lo.w ? lo.w : lastL ? (lastL.w === 'A' ? 'B' : 'A') : 'A';
-  const draw = () => {
-    const list = S.workouts[w] || [];
-    $('lgList').innerHTML = list.length ? list.map(x => { const rng = parseSets(x.sets), was = log && log.ex.find(e => sameEx(e, x)), p = prevEx(x, log || {date:'9999'}), n = Math.max(rng.n, was ? was.reps.length : 0, 1);
-      const wt = was ? was.wt : p ? p.e.wt : parseFloat(x.weight) || '';
-      return `<div class="lgex" data-lx="${x.id}"><div class="row" style="justify-content:space-between;gap:6px"><b>${esc(x.name)}</b><span class="muted small">${esc(x.sets)}</span></div>
-        <div class="small muted">${p ? 'Last time: ' + esc(setText(p.e)) + ' · ' + esc(short(parseYmd(p.date))) : 'Not logged before'}</div>
-        <div class="lgrow"><label class="f">Weight (${S.wUnit})<input type="number" inputmode="decimal" min="0" step="any" data-wt value="${wt === '' ? '' : wt}"></label>
-        ${Array.from({length:n}, (_, i) => `<label class="f">Set ${i + 1}<input type="number" inputmode="numeric" min="0" max="999" data-rep value="${was && was.reps[i] ? was.reps[i] : ''}" placeholder="${p && p.e.reps[i] ? p.e.reps[i] : rng.hi || ''}"></label>`).join('')}</div></div>`; }).join('')
-      : '<p class="empty">This workout has no exercises. Add them on the Workouts tab.</p>';
-  };
-  openModal(`<h2>${log ? 'Edit' : 'Log'} a workout</h2>
-    <div class="two"><label class="f">Date<input type="date" id="lgDate" value="${ymd(d0)}"></label>
-      <label class="f">Workout<select id="lgW"><option value="A" ${w === 'A' ? 'selected' : ''}>Workout A</option><option value="B" ${w === 'B' ? 'selected' : ''}>Workout B</option></select></label></div>
-    <div class="row" style="gap:8px;align-items:center"><span class="small muted">Weights in</span><div class="seg" role="group" aria-label="Weight unit"><button type="button" data-unit="lb" aria-pressed="${S.wUnit === 'lb'}">lb</button><button type="button" data-unit="kg" aria-pressed="${S.wUnit === 'kg'}">kg</button></div></div>
-    <p class="hint" style="margin:0">Enter the weight you used (one dumbbell, or the cable stack) and the reps for each set. Leave an exercise blank if you skipped it. The grey numbers are last time’s reps.</p>
-    <div id="lgList"></div>
-    <p class="err" id="lgErr"></p>
-    <div class="acts">${log ? '<button class="btn danger grow" id="lgDel">Delete</button>' : ''}<button class="btn" id="lgCancel">Cancel</button><button class="btn pri" id="lgSave">Save</button></div>`);
-  draw();
-  $('lgW').onchange = () => { w = $('lgW').value; draw(); };
-  $('mbox').querySelectorAll('[data-unit]').forEach(b => b.onclick = () => { S.wUnit = b.dataset.unit; save(); $('mbox').querySelectorAll('[data-unit]').forEach(x => x.setAttribute('aria-pressed', x.dataset.unit === S.wUnit)); draw(); });
-  $('lgCancel').onclick = closeModal;
-  if(log) $('lgDel').onclick = async () => { if(!await ask('Delete this workout log?', 'Delete', true)) return; S.wlog = S.wlog.filter(l => l !== log); save(); closeModal(); render(); toast('Deleted'); };
-  $('lgSave').onclick = () => {
-    const date = $('lgDate').value; if(!date) return void ($('lgErr').textContent = 'Pick a date.');
-    const ex = [...$('mbox').querySelectorAll('[data-lx]')].map(r => { const x = S.workouts[w].find(y => y.id === r.dataset.lx);
-      return {id:x.id, name:x.name, wt:Math.max(0, parseFloat(r.querySelector('[data-wt]').value) || 0), reps:[...r.querySelectorAll('[data-rep]')].map(i => Math.max(0, parseInt(i.value, 10) || 0))}; })
-      .filter(e => sumReps(e) > 0).map(e => { while(e.reps.length && !e.reps[e.reps.length - 1]) e.reps.pop(); return e; });
-    if(!ex.length) return void ($('lgErr').textContent = 'Enter the reps for at least one exercise.');
-    const v = {date, w, ex};
-    if(log) Object.assign(log, v); else S.wlog.push({id:uid(), t:Date.now(), ...v});
-    // remember the latest weight on the plan, and tick the day's lift as done
-    ex.forEach(e => { const x = S.workouts[w].find(y => y.id === e.id); if(x && e.wt > 0) x.weight = fmtWt(e.wt); });
-    const lo2 = liftOn(parseYmd(date)); if(lo2) setDone(parseYmd(date), lo2.b.id, true);
-    save(); closeModal(); render(); toast(log ? 'Saved' : 'Workout logged');
-  };
-}
-// a plain-text summary to paste into an AI chat
-function aiText(){
-  const all = logsSorted(), since = ymd(addDays(today(), -56)), recent = all.filter(l => l.date >= since).reverse(), p = weekProgress(today());
-  const plan = k => S.workouts[k].map(x => `- ${x.name}: ${x.sets}, rest ${x.rest}${x.weight ? ', current weight ' + x.weight : ''}`).join('\n');
-  const lifts = S.blocks.filter(b => b.kind === 'lift'), runs = S.blocks.filter(b => b.kind === 'run');
-  return [
-    'Here is my strength training from my tracker. Please suggest the weight and target reps for each exercise in my next Workout A and Workout B so I keep making progress, and point out anything that looks stalled, too aggressive, or worth changing.',
-    'Answer with a short table for each workout (exercise, next weight, target reps, why), then any other advice.',
-    '', 'ABOUT ME AND MY GOAL', S.wGoal.trim() || '(not filled in)',
-    '', 'SCHEDULE', `${lifts.length} lifting session${lifts.length === 1 ? '' : 's'} and ${runs.length} run${runs.length === 1 ? '' : 's'} in a typical week (some every other week). Lifts alternate Workout A and B. Weights are in ${S.wUnit}; dumbbell weights are per dumbbell.`,
-    '', 'WORKOUT A', plan('A'), '', 'WORKOUT B', plan('B'),
-    ...(S.workouts.tips ? ['', 'MY CURRENT RULES', S.workouts.tips] : []),
-    '', 'THIS WEEK', p.rows.length ? p.rows.map(r => `- ${r.e.name}: ${ST[r.status][0].toLowerCase()} (${r.change})`).join('\n') : '- Nothing logged yet this week.',
-    '', 'LOG, LAST 8 WEEKS (newest first)', recent.length ? recent.map(l => `${l.date} (${DOW3[dow(parseYmd(l.date))]}) Workout ${l.w}\n` + l.ex.map(e => `- ${e.name}: ${setText(e)}`).join('\n')).join('\n\n') : '(no sessions logged)'
-  ].join('\n');
-}
-function copyForAI(){
-  openModal(`<h2>Copy for an AI chat</h2>
-    <p class="hint">Paste this into Claude or any AI chat to get advice on your next weights and reps. Nothing is sent anywhere by the app; it only copies text.</p>
-    <label class="f">About you and your goal (included in the copy, saved for next time)<textarea id="aiGoal" rows="3" placeholder="e.g. Losing fat while keeping strength; about 500 calories under maintenance; dumbbells go up in 5 lb steps">${esc(S.wGoal)}</textarea></label>
-    <label class="f">What gets copied<textarea id="aiTxt" rows="10" readonly></textarea></label>
-    <div class="acts"><button class="btn" id="aiClose">Close</button><button class="btn pri" id="aiCopy">Copy</button></div>`);
-  const fill = () => { $('aiTxt').value = aiText(); };
-  fill();
-  $('aiGoal').oninput = () => { S.wGoal = $('aiGoal').value; save(); fill(); };
-  $('aiClose').onclick = closeModal;
-  $('aiCopy').onclick = async () => {
-    const txt = aiText(), ta = $('aiTxt');
-    try{ await navigator.clipboard.writeText(txt); toast('Copied. Paste it into your AI chat'); return; }catch(e){}
-    try{ ta.removeAttribute('readonly'); ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); const ok = document.execCommand('copy'); ta.setAttribute('readonly', ''); if(ok){ toast('Copied. Paste it into your AI chat'); return; } }catch(e){}
-    toast('Select the text and copy it');
-  };
-}
-function logHistory(){
-  const all = logsSorted().reverse().slice(0, 12);
-  if(!all.length) return '';
-  return `<div class="card"><h2>Logged workouts</h2><p class="hint">Tap one to change it.</p>
-    ${all.map(l => `<button type="button" class="chore histrow" data-wlog="${l.id}"><span class="ct">Workout ${esc(l.w)} · ${esc(longD(parseYmd(l.date)))}<small>${l.ex.map(e => esc(e.name.split(' (')[0]) + ' ' + esc(e.wt > 0 ? fmtWt(e.wt) : 'BW')).join(' · ')}</small></span></button>`).join('')}</div>`;
-}
-
-let woEdit = false;
-function renderWorkouts(){
-  const el = $('v-workouts'), mon = mondayOf(today()), td = dow(today()), W = S.workouts;
-  const fit = S.blocks.filter(b => (b.kind === 'lift' || b.kind === 'run') && blockOn(b, addDays(mon, b.day))).sort((a, b) => a.day - b.day || toMin(a.start) - toMin(b.start));
-  const sched = fit.map(b => { const d = addDays(mon, b.day), ok = isDone(d, b.id);
-    return `<div class="ws${b.day === td ? ' td' : ''}${ok ? ' ok' : ''}"><span class="muted small">${DOW3[b.day]} · ${fmtT(toMin(b.start))}</span><b>${b.kind === 'lift' ? 'Workout ' + liftLetter(b, d) : 'Run'}</b><span class="note">${esc(b.kind === 'lift' ? '' : b.title.replace(/^Treadmill run,?\s*/i, ''))}</span></div>`; }).join('');
-  // view: a table; editing: one card per exercise (easier on a phone), with move up/down and remove
-  const exEdit = (k, x, i, n) => `<div class="exedit" data-ex="${x.id}" data-w="${k}">
-      <label class="f">Exercise<input type="text" data-f="name" value="${esc(x.name)}" maxlength="80"></label>
-      <div class="two"><label class="f">Sets × reps<input type="text" data-f="sets" value="${esc(x.sets)}" placeholder="3 × 8–12"></label><label class="f">Rest<input type="text" data-f="rest" value="${esc(x.rest)}" placeholder="90 sec"></label></div>
-      <label class="f">Weight<input type="text" data-f="weight" value="${esc(x.weight)}" placeholder="e.g. 30 lb"></label>
-      <label class="f">How to do it<textarea data-f="note" rows="2">${esc(x.note)}</textarea></label>
-      <div class="row" style="gap:6px"><button class="btn sm" data-mv="-1" ${i ? '' : 'disabled'} aria-label="Move up">↑ Up</button><button class="btn sm" data-mv="1" ${i < n - 1 ? '' : 'disabled'} aria-label="Move down">↓ Down</button><button class="btn sm danger" data-rm="${x.id}" style="margin-left:auto">Remove</button></div></div>`;
-  const table = k => `<div class="card"><div class="wohead"><h2>Workout ${k}</h2><button class="btn sm" data-woedit>${woEdit ? 'Done editing' : 'Edit'}</button></div>
-    ${woEdit ? `<p class="hint" style="margin:0">Changes save as you type. Sets × reps is used to grade your progress, so keep it like “3 × 8–12”.</p>${W[k].map((x, i) => exEdit(k, x, i, W[k].length)).join('') || '<p class="empty">No exercises yet.</p>'}<button class="btn sm" data-add="${k}" style="margin-top:6px">+ Add exercise</button>`
-    : `<div class="scroll"><table><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Rest</th><th class="w">Weight</th></tr></thead><tbody>
-    ${W[k].map(x => `<tr data-ex="${x.id}" data-w="${k}"><td><b>${esc(x.name)}</b>${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}</td><td>${esc(x.sets)}</td><td>${esc(x.rest)}</td><td class="w"><input type="text" data-f="weight" value="${esc(x.weight)}" placeholder="lb" aria-label="Weight for ${esc(x.name)}"></td></tr>`).join('') || '<tr><td colspan="4" class="muted">No exercises yet. Tap Edit to add some.</td></tr>'}
-    </tbody></table></div>`}</div>`;
-  const lines = t => (t || '').split('\n').filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('');
-  el.innerHTML = progressCard(false) + `
-    <div class="card"><h2>This week</h2><p class="hint">Lifting blocks alternate Workout A and B, and the next week picks up where this one left off. A ✓ means you ticked it on the Today tab.</p>
-      ${fit.length ? `<div class="wsched">${sched}</div>` : '<p class="empty">No workouts in your week yet. On the Week tab, set a block’s type to Lifting or Run.</p>'}
-      <div class="row" style="margin-top:8px"><button class="btn sm" id="swapAB">Swap A and B this week</button><button class="btn sm" id="woEdit">${woEdit ? 'Done editing' : 'Edit workout plan'}</button></div></div>
-    ${table('A')}${table('B')}${logHistory()}
-    <div class="card"><div class="wohead"><h2>Runs</h2><button class="btn sm" data-woedit>${woEdit ? 'Done editing' : 'Edit'}</button></div>${woEdit ? `<textarea id="woRuns" rows="4">${esc(W.runs)}</textarea>` : `<ul class="tips">${lines(W.runs)}</ul>`}</div>
-    <div class="card"><div class="wohead"><h2>Tips</h2><button class="btn sm" data-woedit>${woEdit ? 'Done editing' : 'Edit'}</button></div>${woEdit ? `<textarea id="woTips" rows="4">${esc(W.tips)}</textarea>` : `<ul class="tips">${lines(W.tips)}</ul>`}</div>`;
-  el.querySelectorAll('[data-ex] input, [data-ex] textarea').forEach(i => i.onchange = () => { const r = i.closest('[data-ex]'), x = W[r.dataset.w].find(y => y.id === r.dataset.ex); if(x){ x[i.dataset.f] = i.value.trim(); save(); } });
-  el.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { const r = b.closest('[data-ex]'), k = r.dataset.w, x = W[k].find(y => y.id === b.dataset.rm);
-    if(!await ask('Remove ' + (x ? x.name : 'this exercise') + ' from Workout ' + k + '? Your logged workouts keep it.', 'Remove', true)) return; W[k] = W[k].filter(y => y.id !== b.dataset.rm); save(); renderWorkouts(); });
-  el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const r = b.closest('[data-ex]'), L = W[r.dataset.w], i = L.findIndex(y => y.id === r.dataset.ex), j = i + +b.dataset.mv;
-    if(i < 0 || j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; save(); renderWorkouts(); });
-  el.querySelectorAll('[data-woedit]').forEach(b => b.onclick = () => { woEdit = !woEdit; renderWorkouts(); });
-  el.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { W[b.dataset.add].push(EX('New exercise', '3 × 10', '90 sec', '')); save(); renderWorkouts(); });
-  ['woRuns', 'woTips'].forEach(id => { const t = $(id); if(t) t.onchange = () => { W[id === 'woRuns' ? 'runs' : 'tips'] = t.value; save(); }; });
-  $('woEdit').onclick = () => { woEdit = !woEdit; renderWorkouts(); };
-  $('swapAB').onclick = () => { S.liftFlip = !S.liftFlip; save(); renderWorkouts(); toast('Swapped'); };
-  wireProgress(el);
-}
 
 /* ================================================================ Settings */
 let setMsg = '', icsMsg = '';
@@ -1659,6 +1439,7 @@ function renderSettings(){
       <p class="err" id="expErr"></p></div>
     <div class="card"><h2>Your data</h2>
       <p class="hint">${PV ? 'Saved on your PageVault server, separately for each person. A download here is an extra copy.' : 'Saved only in this browser. Download a backup now and then, or keep the app and your data together with the zip.'}</p>
+      ${S.wlog.length || S.workouts.A.length || S.workouts.B.length ? `<p class="hint">Your workout plan and lifting log have moved to A Better Health Tracker. They’re still in this app’s backups: download one here, then import it in the Health Tracker (Lifting → Import from Life Tracker) to bring them over.</p>` : ''}
       <div class="row"><button class="btn" id="bkDown">Download backup</button><button class="btn" id="bkRestore">Restore from backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <h3>This app</h3>
       <div class="row"><button class="btn" id="selfDl">Download app + data (.zip)</button></div>
@@ -1696,8 +1477,8 @@ function renderSettings(){
   $('bkFile').onchange = e => { restoreFile(e.target.files[0]); e.target.value = ''; };
   $('selfDl').onclick = () => downloadBundle({title:APP_NAME, version:APP_VERSION, base:FILE_BASE, htmlName:FILE_BASE + '-' + APP_VERSION.replace(/ /g, '-') + '.html',
     dataName:FILE_BASE + '-backup-' + todayStr() + '.json', data:backupJSON, restore:'go to Settings → Restore from backup', done:markBackedUp, say:toast});
-  $('resetWeek').onclick = async () => { if(!await ask('Replace every block in your week with the sample week? Your chores, goals and workouts stay.', 'Replace', true)) return; useSample(); save(); setMsg = 'Your week is now the sample week.'; renderSettings(); };
-  $('wipe').onclick = async () => { if(!await ask('Erase your whole schedule, chores, goals and workouts? This can’t be undone. Download a backup first if you might want it back.', 'Erase everything', true)) return; S = blank(); save(); go('today'); toast('Everything erased'); };
+  $('resetWeek').onclick = async () => { if(!await ask('Replace every block in your week with the sample week? Your chores and goals stay.', 'Replace', true)) return; useSample(); save(); setMsg = 'Your week is now the sample week.'; renderSettings(); };
+  $('wipe').onclick = async () => { if(!await ask('Erase your whole schedule, chores and goals? This can’t be undone. Download a backup first if you might want it back.', 'Erase everything', true)) return; S = blank(); save(); go('today'); toast('Everything erased'); };
 }
 const NTH = ['', '1st', '2nd', '3rd', '4th', '5th'];
 function editChore(c, onDate){

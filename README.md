@@ -6,7 +6,7 @@
 
 **Weekly Schedule & Balance: plan your week in time blocks, tick them off each day, and see whether your hours match your goals**
 
-![Version](https://img.shields.io/badge/version-2026--11--30-1F6B62)
+![Version](https://img.shields.io/badge/version-2026--12--01-1F6B62)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-E0823A)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -34,7 +34,7 @@ A Better Life Tracker is a weekly planner for everything you're trying to fit in
 - **Categories and weekly goals.** Color-coded categories (Fitness, Learning, Hobbies, Games, Friends & family, Chores and more), each with an optional goal in hours a week. Rename them, recolor them and add your own.
 - **Fit my week to my goals.** Change a goal and the app works out how to move time between your blocks so every goal gets its hours, shows each change, and applies it when you tap **Apply** (with **Undo**). **Must-do** categories (work, meals, routine and chores by default), locked blocks and workouts never change: time comes from categories over their goal, then from categories with no goal, like free time. If there isn't enough spare time, it says which goals are still short.
 - **Balance.** For each category: hours planned, hours ticked off this week, and your goal, with *On target*, *short* or *over* at a glance. It also shows your total planned time, unplanned awake time and roughly how much sleep your schedule leaves.
-- **Workouts.** Lifting blocks alternate **Workout A** and **Workout B**, and each week picks up where the last one left off. Each workout has its own exercises, sets, reps, rest and a place to note the weight you use. Edit the exercises, run notes and tips to fit your own gym.
+- **Workouts in your week.** Lifting blocks alternate **Workout A** and **Workout B**, and each week picks up where the last one left off; Today shows which one is due, with **Swap A and B this week**. The workout plan and lifting log themselves live in [A Better Health Tracker](https://github.com/SeanwithanAI/A-Better-Food-Tracker), next to your food and weight.
 - **Chores.** Add chores yourself with **+ Add chore** (in Settings or on the Week tab): a name, date, optional time and length, and how often it repeats: daily, every few weeks on chosen days, monthly on a date or on a weekday like the 3rd Tuesday or the last Friday, or yearly, with an optional end date. Tap any chore to change or delete it.
 - **Chores from your calendar.** Import an `.ics` file from Apple Calendar, Google Calendar, Fastmail, Thunderbird or any other calendar app. Repeating chores show up on the right days, whether they repeat every 2 weeks, every 12 weeks, on the 3rd Tuesday or once every few years. Moved and skipped dates are respected, and chores that have already ended are left out. Import the same calendar again to update it.
 - **Send your week to a calendar, in sections.** Pick which categories to export, plus your chores list, and download them as one `.ics` file or as a zip with a separate file for each section, so each can be its own calendar you turn on or off. Tap ↓ to download a single section. Blocks repeat weekly, Workout A and B alternate correctly, and chores keep their own repeats.
@@ -49,15 +49,15 @@ A Better Life Tracker is a weekly planner for everything you're trying to fit in
 |---|---|
 | ![Week: pick a day and tap a block to change it](docs/screenshots/week.png) | ![Month: every day's plan, workouts and chores](docs/screenshots/month.png) |
 
-| Balance | Workouts |
-|---|---|
-| ![Balance: hours planned and done against each goal](docs/screenshots/balance.png) | ![Workouts: this week's A/B rotation and runs, and each workout's exercises](docs/screenshots/workouts.png) |
+| Balance |
+|---|
+| ![Balance: hours planned and done against each goal](docs/screenshots/balance.png) |
 
 ## Getting started
 
 1. Open the **[web link](https://seanwithanai.github.io/A-Better-Life-Tracker/)**, or open `A-Better-Life-Tracker-<date>.html` in any modern browser, or open it from **PageVault**.
 2. Choose **Start with the sample week** or **Start with an empty week**.
-3. On the **Week** tab, change the blocks to match your life. Set a block's type to **Lifting** or **Run** to have it show on the Workouts tab.
+3. On the **Week** tab, change the blocks to match your life. Set a block's type to **Lifting** or **Run** to have it count as a workout (lifting blocks alternate Workout A and B).
 4. In **Settings**, give the categories you care about a goal in hours a week, and add your chores (type them in, or import a calendar file).
 5. Each day, tick blocks off on the **Today** tab, and check the **Balance** tab once a week.
 
@@ -95,7 +95,7 @@ Moving between the two: back up on one side and **Restore from backup** on the o
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-Life-Tracker-2026-11-30.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it.
+Only the newest release is kept in the repo: `A-Better-Life-Tracker-2026-12-01.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it.
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -105,6 +105,7 @@ Every release so far, newest first. Older releases are listed for reference; onl
 
 | Version | Notes |
 |---|---|
+| **2026-12-01** | **Workouts moved to A Better Health Tracker.** The Workouts tab (the A/B exercise plan, the lifting log, progress and Copy for AI) now lives in A Better Health Tracker, next to food and weight. Your lifting and run blocks, their times and the A/B rotation stay here exactly as they were, so your schedule doesn't change; Today still shows which workout is due, with **Swap A and B this week**. An existing plan and log stay in your backups: download one in Settings and import it in the Health Tracker to bring them over. |
 | **2026-11-30** | **A fresher look.** On phones the tabs move to a bar at the bottom, within thumb reach, with icons; on a computer they sit in one row. The day's plan reads as a timeline: each block is a softly tinted row with its category's color down the side, and round check circles in that color. Softer cards, buttons and fields, and a slightly larger, cleaner type. Nothing about how the app works or your data changes. |
 | **2026-11-29** | **Done early, skip, and a real swap.** Blocks in a day's plan have a **⋯** button: **I already did it** turns that time into free time while it still counts toward its goal this week, and **Skip it today** opens a change for that time, filled in. **Fix:** a change set to "Use … time later this week" now really moves that later time (the same day first) to free time, even when the week is under its goal; before, it only trimmed time over the goal, so the later block stayed. **Workout plan editing:** each workout card has an **Edit** button; exercises are edited as phone-friendly cards (name, sets × reps, rest, weight, how-to) and can be moved up or down, added or removed. |
 | **2026-11-25** | **Backup reminders on phones.** The 7-day backup reminder is now checked again whenever the app comes back on screen, and every hour while it stays open. A tracker added to a phone's Home Screen is usually resumed instead of reloaded, so before this the reminder could be missed for weeks. |
