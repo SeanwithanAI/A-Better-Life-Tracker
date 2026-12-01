@@ -304,12 +304,14 @@
   @media print{nav.tabs{display:none}.blk{break-inside:avoid}}
 
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  .wotype{display:flex;width:100%}
+  .wotype button{flex:1}
 </style>
 </head>
 <body>
 <div id="nojs" style="max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:40px auto;padding:22px 24px;border:1px solid #E4E7EC;border-radius:16px;background:#fff;color:#101828;font:15px/1.6 system-ui,-apple-system,sans-serif">
   <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em">A Better Life Tracker</h1>
-  <p style="margin:0 0 14px;color:#667085;font-weight:600">Weekly Schedule &amp; Balance · Version 2026-12-01 · by SeanwithanAI</p>
+  <p style="margin:0 0 14px;color:#667085;font-weight:600">Weekly Schedule &amp; Balance · Version 2026-12-01 mk1 · by SeanwithanAI</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Life-Tracker/">seanwithanai.github.io/A-Better-Life-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -418,7 +420,7 @@ async function downloadBundle(o){
 }
 
 /* ================================================================ app */
-const APP_NAME = 'A Better Life Tracker', APP_VERSION = '2026-12-01', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Life Tracker', APP_VERSION = '2026-12-01 mk1', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Life-Tracker
 const KEY = 'lifetracker-v1', THEME_KEY = 'lifetracker-theme';
 const DAY = 864e5, BK_DAYS = 7;
@@ -970,7 +972,7 @@ function weekStats(){
   const mon = mondayOf(today()); let fit = 0, fitDone = 0, all = 0, allDone = 0;
   for(let i = 0; i < 7; i++){ const d = addDays(mon, i);
     plannedOn(d).forEach(b => { if(b.cat === 'work' || b.cat === 'routine' || b.cat === 'meals') return; all++; if(isDone(d, b.id)) allDone++;
-      if(b.kind === 'lift' || b.kind === 'run'){ fit++; if(isDone(d, b.id)) fitDone++; } }); }
+      if(isWO(b)){ fit++; if(isDone(d, b.id)) fitDone++; } }); }
   return {fit, fitDone, all, allDone};
 }
 function renderToday(){
@@ -1037,7 +1039,7 @@ function renderWeek(){
       <div class="seg" style="margin-bottom:10px" role="group" aria-label="Which week"><button type="button" data-woff="0" aria-pressed="${weekOff === 0}">This week</button><button type="button" data-woff="1" aria-pressed="${weekOff === 1}">Next week</button></div>${alt ? '<div class="note" style="margin:-4px 0 10px">Some blocks are every other week, so the two weeks differ.</div>' : ''}
       <div class="days">${DOW3.map((x, i) => `<button type="button" data-day="${i}" aria-pressed="${i === weekDay}" class="${i === td && !weekOff ? 'today' : ''}">${x}<small>${addDays(mon, i).getDate()}</small></button>`).join('')}</div>
       <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>${DOW[weekDay]} ${short(d)} <span class="muted small">· ${fmtH(hrs)} planned</span></b>
-        <span class="row"><button class="btn sm pri" id="addBlk">+ Add block</button><button class="btn sm" id="copyDay">Copy day…</button>${ymd(d) >= todayStr() ? '<button class="btn sm" id="chgDay">Change this day…</button>' : ''}</span></div>
+        <span class="row"><button class="btn sm pri" id="addBlk">+ Add block</button><button class="btn sm" id="addWo">+ Add workout</button><button class="btn sm" id="copyDay">Copy day…</button>${ymd(d) >= todayStr() ? '<button class="btn sm" id="chgDay">Change this day…</button>' : ''}</span></div>
       ${bl.length ? `<div class="plan">${rows}</div>` : '<p class="empty">Nothing planned for this day yet.</p>'}</div>
     <div class="card"><div class="wohead"><h2>Chores on ${DOW[weekDay]}, ${short(d)}</h2><button class="btn sm" id="wkChore">+ Add chore</button></div>
       ${ch.length ? ch.map(c => choreRow(c, d)).join('') : `<p class="empty">${S.chores.length ? 'No chores due that day.' : 'No chores yet. Add one here, or import a calendar file (.ics) in Settings.'}</p>`}</div>`;
@@ -1049,6 +1051,7 @@ function renderWeek(){
   el.querySelectorAll('[data-edit]').forEach(r => { r.onclick = () => editBlock(S.blocks.find(b => b.id === r.dataset.edit));
     r.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); r.onclick(); } }; });
   $('addBlk').onclick = () => editBlock(null);
+  $('addWo').onclick = () => addWorkout(weekDay);
   $('copyDay').onclick = copyDay;
   $('wkChore').onclick = () => editChore(null, d);
   el.querySelectorAll('.plan [data-editch]').forEach(r => { r.onclick = () => editChore(S.chores.find(c => c.id === r.dataset.editch));
@@ -1082,7 +1085,7 @@ function editBlock(b){
     <label class="f">What<input type="text" id="bTitle" value="${esc(x.title)}" placeholder="e.g. Laundry" maxlength="120"></label>
     <div class="two"><label class="f">Starts<input type="time" id="bStart" value="${esc(x.start)}"></label><label class="f">Ends<input type="time" id="bEnd" value="${esc(x.end)}"></label></div>
     <label class="f">Category<select id="bCat">${S.cats.map(c => `<option value="${c.id}" ${c.id === x.cat ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
-    <label class="f">Type<select id="bKind"><option value="">Regular block</option><option value="lift" ${x.kind === 'lift' ? 'selected' : ''}>Lifting (alternates Workout A and B)</option><option value="run" ${x.kind === 'run' ? 'selected' : ''}>Run</option></select></label>
+    <label class="f">Type<select id="bKind"><option value="">Regular block</option><option value="lift" ${x.kind === 'lift' ? 'selected' : ''}>Lifting (alternates Workout A and B)</option><option value="run" ${x.kind === 'run' ? 'selected' : ''}>Run</option><option value="walk" ${x.kind === 'walk' ? 'selected' : ''}>Walk</option><option value="workout" ${x.kind === 'workout' ? 'selected' : ''}>Other workout</option></select></label>
     <label class="f">Repeats<select id="bEvery"><option value="1">Every week</option><option value="2" ${x.every > 1 ? 'selected' : ''}>Every other week${x.every > 1 ? '' : ', starting the week of ' + esc(short(addDays(mondayOf(today()), 7 * weekOff)))}</option></select></label>
     <label class="f">Note<input type="text" id="bNote" value="${esc(x.note)}" placeholder="Optional" maxlength="200"></label>
     <label class="mustlbl" style="font-size:13.5px"><input type="checkbox" id="bLock" ${x.locked ? 'checked' : ''}>🔒 Keep this block as it is when fitting my week to my goals</label>
@@ -1220,17 +1223,17 @@ function renderMonth(){
   let cells = '', choreN = 0, fitN = 0;
   for(let i = 0; i < weeks * 7; i++){
     const d = addDays(start, i), k = ymd(d), inM = d.getMonth() === m, bl = plannedOn(d), ch = choresOn(d);
-    if(inM){ choreN += ch.length; fitN += bl.filter(b => b.kind === 'lift' || b.kind === 'run').length; }
+    if(inM){ choreN += ch.length; fitN += bl.filter(b => isWO(b)).length; }
     // the day's planned hours by category, as one thin bar
     const hrs = {}; let tot = 0;
     bl.forEach(b => { hrs[b.cat] = (hrs[b.cat] || 0) + dur(b); tot += dur(b); });
     const stack = tot ? S.cats.filter(c => hrs[c.id]).map(c => `<i style="width:${hrs[c.id] / tot * 100}%;background:${esc(c.color)}"></i>`).join('') : '';
     const goals = bl.filter(b => !MAIN_SKIP.includes(b.cat)), gd = goals.filter(b => isDone(d, b.id)).length;
     const showProg = k <= tdS && goals.length;
-    const fit = bl.filter(b => b.kind === 'lift' || b.kind === 'run').map(b => `<span class="mtag${isDone(d, b.id) ? ' done' : ''}" style="--c:${esc(catById(b.cat).color)}">${b.kind === 'lift' ? 'Lift ' + liftLetter(b, d) : 'Run'}</span>`).join('');
+    const fit = bl.filter(b => isWO(b)).map(b => `<span class="mtag${isDone(d, b.id) ? ' done' : ''}" style="--c:${esc(catById(b.cat).color)}">${b.kind === 'lift' ? 'Lift ' + liftLetter(b, d) : esc(WO[b.kind] ? WO[b.kind].tag : b.title)}</span>`).join('');
     const chores = ch.slice(0, 3).map(c => `<span class="mtag${choreDone(d, c.id) ? ' done' : ''}" style="--c:${esc(catById('chores').color)}">${esc(c.title)}</span>`).join('') + (ch.length > 3 ? `<span class="note mmore" style="font-size:10.5px">+${ch.length - 3} more</span>` : '');
     // on a phone: a dot for each workout and chore
-    const cnt = bl.filter(b => b.kind === 'lift' || b.kind === 'run').map(b => `<i class="${isDone(d, b.id) ? 'done' : ''}" style="--c:${esc(catById(b.cat).color)}"></i>`).join('')
+    const cnt = bl.filter(b => isWO(b)).map(b => `<i class="${isDone(d, b.id) ? 'done' : ''}" style="--c:${esc(catById(b.cat).color)}"></i>`).join('')
       + ch.map(c => `<i class="${choreDone(d, c.id) ? 'done' : ''}" style="--c:${esc(catById('chores').color)}"></i>`).join('');
     cells += `<button type="button" class="mcell${inM ? '' : ' out'}${k === tdS ? ' td' : ''}" data-mday="${k}" aria-label="${esc(longD(d))}">
       <span class="mtop"><span class="mnum">${d.getDate()}</span>${showProg ? `<span class="mprog${gd === goals.length ? ' full' : ''}">${gd}/${goals.length}</span>` : ''}</span>
@@ -1412,6 +1415,57 @@ function sleepEstimate(){
   return t / 60;
 }
 
+/* ---- workouts on the schedule: runs, walks, lifts and other workouts are blocks with a type ---- */
+const WO = {run:{name:'Run', tag:'Run', len:35, note:'Easy pace'}, walk:{name:'Walk', tag:'Walk', len:30, note:'Brisk pace'},
+  lift:{name:'Lift', tag:'Lift', len:40, note:'Alternates Workout A and B'}, workout:{name:'Workout', tag:'Workout', len:30, note:''}};
+const isWO = b => !!(b && WO[b.kind]);
+// the category workouts go in: Fitness if there is one, else one that sounds like it
+const fitCatId = () => (S.cats.find(c => c.id === 'fitness') || S.cats.find(c => /fit|exercise|workout|gym|health/i.test(c.name)) || {}).id;
+function addWorkout(onDay){
+  const fc = fitCatId();
+  let kind = 'run';
+  openModal(`<h2>Add a workout</h2>
+    <p class="hint" style="margin:0">It goes into your regular week as a ${fc ? esc(catById(fc).name) : 'new Fitness'} block. Nothing already in your week moves.</p>
+    <div class="seg wotype" role="group" aria-label="Kind of workout">${Object.entries(WO).map(([k, w]) => `<button type="button" data-wk="${k}" aria-pressed="${k === kind}">${w.name}</button>`).join('')}</div>
+    <label class="f">What<input type="text" id="woTitle" value="Run" maxlength="120"></label>
+    <div class="two"><label class="f">Starts<input type="time" id="woStart" value="06:15"></label>
+      <label class="f">How long<select id="woLen">${[15, 20, 30, 35, 40, 45, 60, 75, 90].map(m => `<option value="${m}" ${m === 35 ? 'selected' : ''}>${fmtDur(m)}</option>`).join('')}</select></label></div>
+    <div><div class="f" style="font-size:13px;color:var(--ink-soft);font-weight:600;margin-bottom:4px">Days</div>
+      <div class="checks">${DOW3.map((dn, i) => `<label><input type="checkbox" data-wday="${i}" ${i === onDay ? 'checked' : ''}>${dn}</label>`).join('')}</div></div>
+    <label class="f">Repeats<select id="woEvery"><option value="1">Every week</option><option value="2">Every other week, starting the week of ${esc(short(addDays(mondayOf(today()), 7 * weekOff)))}</option></select></label>
+    <label class="f">Note<input type="text" id="woNote" value="Easy pace" maxlength="200" placeholder="Optional"></label>
+    <p class="note" id="woClash" style="margin:0"></p>
+    <p class="err" id="woErr"></p>
+    <div class="acts"><button class="btn" id="woCancel">Cancel</button><button class="btn pri" id="woSave">Add workout</button></div>`);
+  const pick = k => { const was = WO[kind]; kind = k;
+    $('mbox').querySelectorAll('[data-wk]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wk === k));
+    if(!$('woTitle').value.trim() || $('woTitle').value === was.name) $('woTitle').value = WO[k].name;
+    if(!$('woNote').value.trim() || $('woNote').value === was.note) $('woNote').value = WO[k].note;
+    $('woLen').value = String(WO[k].len); clash(); };
+  // say which days already have something at that time (it's added anyway: the person decides)
+  const clash = () => { const s = $('woStart').value; if(!s) return void ($('woClash').textContent = '');
+    const a = toMin(s), e = a + +$('woLen').value, hit = [];
+    $('mbox').querySelectorAll('[data-wday]').forEach(i => { if(!i.checked) return; const dd = +i.dataset.wday;
+      const o = S.blocks.filter(b => b.day === dd && toMin(b.start) < e && a < toMin(b.start) + dur(b));
+      if(o.length) hit.push(DOW3[dd] + ': ' + o.map(b => b.title).join(', ')); });
+    $('woClash').textContent = hit.length ? 'Already planned then — ' + hit.join(' · ') + '. You can still add it and adjust that block on the Week tab.' : ''; };
+  $('mbox').querySelectorAll('[data-wk]').forEach(b => b.onclick = () => pick(b.dataset.wk));
+  ['woStart', 'woLen'].forEach(id => $(id).addEventListener('input', clash));
+  $('mbox').querySelectorAll('[data-wday]').forEach(i => i.addEventListener('change', clash)); clash();
+  $('woCancel').onclick = closeModal;
+  $('woSave').onclick = () => {
+    const t = $('woTitle').value.trim(), s = $('woStart').value, days = [...$('mbox').querySelectorAll('[data-wday]')].filter(i => i.checked).map(i => +i.dataset.wday);
+    if(!t) return void ($('woErr').textContent = 'Give it a name.');
+    if(!s) return void ($('woErr').textContent = 'Set a start time.');
+    if(!days.length) return void ($('woErr').textContent = 'Pick at least one day.');
+    let cat = fitCatId();
+    if(!cat){ cat = 'fitness'; S.cats.splice(0, 0, {id:cat, name:'Fitness', color:'#2f7d4f', target:0, must:false}); }
+    const ev = +$('woEvery').value, e = hhmm((toMin(s) + +$('woLen').value) % 1440);
+    days.forEach(dd => S.blocks.push({id:uid(), day:dd, start:s, end:e, title:t, cat, note:$('woNote').value.trim(), kind, locked:false,
+      ...(ev > 1 ? {every:2, anchor:ymd(addDays(mondayOf(today()), 7 * weekOff))} : {})}));
+    save(); closeModal(); render(); toast(days.length > 1 ? 'Workouts added' : 'Workout added');
+  };
+}
 // which workout a date's lift is (A or B)
 function liftOn(d){ const b = plannedOn(d).find(x => x.kind === 'lift'); return b ? {b, w:liftLetter(S.blocks.find(y => y.id === b.id) || b, d)} : null; }
 

@@ -6,7 +6,7 @@
 
 **Weekly Schedule & Balance: plan your week in time blocks, tick them off each day, and see whether your hours match your goals**
 
-![Version](https://img.shields.io/badge/version-2026--12--01-1F6B62)
+![Version](https://img.shields.io/badge/version-2026--12--01%20mk1-1F6B62)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-E0823A)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -95,7 +95,7 @@ Moving between the two: back up on one side and **Restore from backup** on the o
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-Life-Tracker-2026-12-01.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it.
+Only the newest release is kept in the repo: `A-Better-Life-Tracker-2026-12-01-mk1.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it.
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -105,6 +105,7 @@ Every release so far, newest first. Older releases are listed for reference; onl
 
 | Version | Notes |
 |---|---|
+| **2026-12-01 mk1** | **Add a workout.** A new **+ Add workout** button on the Week tab puts a run, walk, lift or other workout into your regular week: pick the kind, the start time, how long and the days (every week or every other week). It goes in your Fitness category, shows on Today and the Month tab like your other workouts, and says if something is already planned at that time. Walk and Other workout are also new types when you add or edit any block. Nothing already in your week changes. |
 | **2026-12-01** | **Workouts moved to A Better Health Tracker.** The Workouts tab (the A/B exercise plan, the lifting log, progress and Copy for AI) now lives in A Better Health Tracker, next to food and weight. Your lifting and run blocks, their times and the A/B rotation stay here exactly as they were, so your schedule doesn't change; Today still shows which workout is due, with **Swap A and B this week**. An existing plan and log stay in your backups: download one in Settings and import it in the Health Tracker to bring them over. |
 | **2026-11-30** | **A fresher look.** On phones the tabs move to a bar at the bottom, within thumb reach, with icons; on a computer they sit in one row. The day's plan reads as a timeline: each block is a softly tinted row with its category's color down the side, and round check circles in that color. Softer cards, buttons and fields, and a slightly larger, cleaner type. Nothing about how the app works or your data changes. |
 | **2026-11-29** | **Done early, skip, and a real swap.** Blocks in a day's plan have a **⋯** button: **I already did it** turns that time into free time while it still counts toward its goal this week, and **Skip it today** opens a change for that time, filled in. **Fix:** a change set to "Use … time later this week" now really moves that later time (the same day first) to free time, even when the week is under its goal; before, it only trimmed time over the goal, so the later block stayed. **Workout plan editing:** each workout card has an **Edit** button; exercises are edited as phone-friendly cards (name, sets × reps, rest, weight, how-to) and can be moved up or down, added or removed. |
